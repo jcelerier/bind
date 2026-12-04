@@ -138,6 +138,9 @@ jobs:
           REF=${REF#refs/heads/}
           echo REF: $REF
           BOOST_BRANCH=develop && [ "$REF" == "master" ] && BOOST_BRANCH=master || true
+          # This snapshot still owns boost/is_placeholder.hpp; it moved to
+          # Boost.Core in newer superprojects and would collide at `b2 headers`.
+          if [[ "$RUNNER_OS" == macOS ]]; then BOOST_BRANCH=boost-1.89.0; fi
           echo BOOST_BRANCH: $BOOST_BRANCH
           cd ..
           git clone -b $BOOST_BRANCH --depth 1 https://github.com/boostorg/boost.git boost-root
